@@ -1,0 +1,22 @@
+# MATLAB / Simulink
+*.asv
+*.autosave
+*.slxc
+*.mexa64
+*.mexw64
+*.mexmaci64
+slprj/
+*.mat
+dab_cl_improved_100kHz.slx
+
+# Python / C
+__pycache__/
+*.pyc
+*.csv
+!results/*.csv
+verification/dabsim
+verification/dabsim.exe
+
+# OS
+.DS_Store
+Thumbs.db
