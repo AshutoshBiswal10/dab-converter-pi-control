@@ -1,0 +1,56 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage[siunitx, RPvoltages]{circuitikz}
+\begin{document}
+\begin{circuitikz}[line width=0.6pt, font=\small]
+  \ctikzset{bipoles/length=0.9cm}
+  % ---------------- input source and rails
+  \draw (0,0) to[american voltage source, l_={\shortstack{$V_{in}$\\(800\,V)}}] (0,4);
+  \draw (0,4) -- (3.6,4);
+  \draw (0,0) -- (3.6,0);
+  % ---------------- primary bridge
+  \node[nigfete, bodydiode] (S1) at (1.6,3.05) {};
+  \node[nigfete, bodydiode] (S2) at (1.6,0.95) {};
+  \node[nigfete, bodydiode] (S3) at (3.6,3.05) {};
+  \node[nigfete, bodydiode] (S4) at (3.6,0.95) {};
+  \node[left=1pt] at (S1.G) {$S_1$}; \node[left=1pt] at (S2.G) {$S_2$};
+  \node[left=1pt] at (S3.G) {$S_3$}; \node[left=1pt] at (S4.G) {$S_4$};
+  \draw (S1.D) -- (1.6,4) node[circ]{}; \draw (S3.D) -- (3.6,4);
+  \draw (S2.S) -- (1.6,0) node[circ]{}; \draw (S4.S) -- (3.6,0);
+  \draw (S1.S) -- (S2.D);
+  \node[jump crossing] (X1) at (3.6,2.15) {};
+  \draw (S3.S) -- (X1.north); \draw (X1.south) -- (S4.D);
+  % leg A -> Lr -> transformer dot side
+  \draw (1.6,2.15) node[circ]{} -- (2.0,2.15) to[L, l={$L_r$}] (3.2,2.15) -- (X1.west);
+  \draw (X1.east) -- (4.4,2.15) |- (5.0,2.75);
+  % leg B -> transformer lower side
+  \draw (3.6,1.85) node[circ]{} -- (4.6,1.85) |- (5.0,1.25);
+  % ---------------- transformer
+  \draw (5.0,2.75) to[L, l_={$N_1$}] (5.0,1.25);
+  \draw (5.8,2.75) to[L, l={$N_2$}, mirror] (5.8,1.25);
+  \draw[line width=0.9pt] (5.33,2.75) -- (5.33,1.25) (5.47,2.75) -- (5.47,1.25);
+  \node at (5.4,3.15) {$T$};
+  \node at (5.4,0.85) {2\,:\,1};
+  % ---------------- secondary bridge
+  \node[nigfete, bodydiode] (S5) at (7.6,3.05) {};
+  \node[nigfete, bodydiode] (S6) at (7.6,0.95) {};
+  \node[nigfete, bodydiode] (S7) at (9.6,3.05) {};
+  \node[nigfete, bodydiode] (S8) at (9.6,0.95) {};
+  \node[left=1pt] at (S5.G) {$S_5$}; \node[left=1pt] at (S6.G) {$S_6$};
+  \node[left=1pt] at (S7.G) {$S_7$}; \node[left=1pt] at (S8.G) {$S_8$};
+  \draw (7.6,4) -- (12.4,4); \draw (7.6,0) -- (12.4,0);
+  \draw (S5.D) |- (7.6,4); \draw (S7.D) |- (9.6,4);
+  \draw (S6.S) |- (7.6,0); \draw (S8.S) |- (9.6,0);
+  \node[jump crossing] (X2) at (7.6,1.85) {};
+  \draw (S5.S) -- (7.6,2.15) -- (X2.north); \draw (X2.south) -- (S6.D);
+  \draw (S7.S) -- (S8.D);
+  \draw (5.8,2.75) -| (6.6,2.15) -- (7.6,2.15) node[circ]{};
+  \draw (5.8,1.25) -| (6.6,1.85) -- (X2.west);
+  \draw (X2.east) -- (9.6,1.85) node[circ]{};
+  % ---------------- output
+  \draw (11.0,4) to[C, l_={$C_o$}] (11.0,0);
+  \draw (12.4,4) to[R, l={$R_o$}] (12.4,0);
+  \draw (11.0,4) node[circ]{} (11.0,0) node[circ]{};
+  \draw (13.35,3.6) node {$+$} (13.35,0.4) node {$-$} (13.35,2) node {$V_o$};
+\end{circuitikz}
+\end{document}

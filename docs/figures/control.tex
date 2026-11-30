@@ -1,0 +1,26 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc}
+\begin{document}
+\begin{tikzpicture}[font=\small, >=Stealth, line width=0.6pt,
+  blk/.style={draw, rectangle, minimum height=1.0cm, minimum width=1.6cm, align=center},
+  sum/.style={draw, circle, minimum size=0.55cm, inner sep=0pt}]
+  \node (ref) {$V_{ref}$};
+  \node[sum, right=0.7cm of ref] (s) {};
+  \node[blk, right=0.8cm of s] (pi) {PI controller\\[1pt] $K_p + \dfrac{K_i}{s}$};
+  \node[blk, right=0.7cm of pi] (lim) {Limit\\ $0$ to $90^\circ$};
+  \node[blk, right=0.7cm of lim] (mod) {Phase-shift\\ gate signals};
+  \node[blk, right=1.1cm of mod] (dab) {DAB\\ converter};
+  \node[right=0.9cm of dab] (vo) {$V_o$};
+  \draw[->] (ref) -- node[pos=0.85, above] {$+$} (s);
+  \draw[->] (s) -- node[above] {$e$} (pi);
+  \draw[->] (pi) -- (lim);
+  \draw[->] (lim) -- node[above] {$\varphi$} (mod);
+  \draw[->] (mod) -- node[above, font=\footnotesize] {gates} (dab);
+  \draw[->] (dab) -- coordinate (tap) (vo);
+  \draw[->] (tap) -- ++(0,-1.3) -| node[pos=0.95, right] {$-$} (s);
+    \node[font=\footnotesize, align=center] at ($(pi.south)!0.5!(lim.south)+(0,-0.95)$) {Voltage measured every $10\,\mu$s};
+\end{tikzpicture}
+\end{document}
